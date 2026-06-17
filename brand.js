@@ -29,6 +29,20 @@ export const PROOF_PALETTE = {
   ironGray: '#1C232B', // panels, cards, app chrome
   proofTeal: '#00D1B2', // primary actions, verified states, highlights
   receiptWhite: '#F4F7F8', // text, document surfaces
-  stampGold: '#D6A84F', // sparing: premium seals, verified stamps
-  warningRed: '#E5484D', // permanent removal / failed verification only
+  skyCyan: '#45C8FF', // cool weather accent (clear sky / rain highlights)
+  sunGold: '#FFE27A', // warm highlight, premium stamp
+  sunOrange: '#FF9F43', // warm weather accent (sun / heat)
+  warningRed: '#E5484D', // alerts, high heat, failed verification
+};
+
+// Logo direction: a dark rounded-square weather badge — Foundry Black field, a
+// sun disk on a horizon, a cloud line, and a route curve that doubles as a subtle
+// checkmark, with a small Proof Teal accent. Reads as sun/cloud = weather,
+// route = travel/planning, checkmark = proof/confidence, dark shell = The Proof
+// Foundry. Premium daily instrument, not a cartoon cloud. Source: assets/skyfoundry-mark.svg.
+export const LOGO = {
+  shape: 'rounded-square badge',
+  field: PROOF_PALETTE.foundryBlack,
+  accent: PROOF_PALETTE.proofTeal,
+  elements: ['sun disk', 'horizon', 'cloud line', 'route curve / checkmark'],
 };

@@ -27,7 +27,7 @@ export const SKYFOUNDRY = {
   cardBorderRadius: 22,
   borderWidth: 1,
   accent: '#00D1B2',
-  accent2: '#D6A84F',
+  accent2: '#FFE27A',
   onAccent: '#0B0F14',
   textPrimary: '#F4F7F8',
   textSecondary: '#9AA7B2',
@@ -42,8 +42,8 @@ export const SKYFOUNDRY = {
   ambient: true,
   decoration: null,
   errorColor: '#E5484D',
-  warningBg: 'rgba(214,168,79,0.14)',
-  warningText: '#E7C786',
+  warningBg: 'rgba(255,226,122,0.14)',
+  warningText: '#FFE27A',
 };
 
 export const CLASSIC = {

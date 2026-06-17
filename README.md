@@ -73,10 +73,28 @@ Weather that plans your day.
 | Iron Gray | `#1C232B` | Panels, cards, chrome |
 | Proof Teal | `#00D1B2` | Primary actions, verified/highlight states |
 | Receipt White | `#F4F7F8` | Text, document surfaces |
-| Stamp Gold | `#D6A84F` | Sparing: premium seals, highlights |
-| Warning Red | `#E5484D` | Destructive / failed states only |
+| Sky Cyan | `#45C8FF` | Cool weather accent (clear sky / rain) |
+| Sun Gold | `#FFE27A` | Warm highlight, premium stamp |
+| Sun Orange | `#FF9F43` | Warm weather accent (sun / heat) |
+| Warning Red | `#E5484D` | Alerts, high heat, failed states |
 
-SkyFoundry's weather-driven colors sit on top of this shell as product accents.
+SkyFoundry's weather-driven colors (Sky Cyan / Sun Gold / Sun Orange) sit on top of
+the Foundry Black shell as product accents.
+
+### Logo
+
+A premium daily-weather **badge**, not a cartoon cloud: a dark rounded-square with a
+sun disk on a horizon, a cloud line, and a route curve that doubles as a subtle
+checkmark, plus a small Proof Teal accent.
+
+- **Sun / cloud** = weather
+- **Route curve** = travel + planning
+- **Checkmark** = proof / confidence
+- **Dark shell** = The Proof Foundry
+
+Direction: Sony Xperia weather widget + AccuWeather readability + Proof Foundry
+stamp/receipt confidence. Avoid: cute clouds, rainbow icons, generic blue weather
+app, AI-brain logos. Source mark: [`assets/skyfoundry-mark.svg`](assets/skyfoundry-mark.svg).
 
 ## Setup
 
