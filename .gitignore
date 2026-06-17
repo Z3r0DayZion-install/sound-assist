@@ -7,12 +7,11 @@ node_modules/
 dist/
 web-build/
 
-# Native build output
-android/build/
-android/app/build/
-android/.gradle/
-ios/build/
-ios/Pods/
+# Generated native projects (Expo CNG — regenerate with `expo prebuild`)
+/android/
+/ios/
+
+# Native build artifacts
 *.apk
 *.aab
 *.ipa
