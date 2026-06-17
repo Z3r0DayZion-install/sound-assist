@@ -13,6 +13,10 @@ import { getTheme as getConditionTheme } from './weatherTheme';
 export function getActiveTheme(themeId, condition) {
   const base = THEME_MAP[themeId] || THEME_MAP[DEFAULT_THEME_ID];
   if (base.dynamicByCondition) {
+    // Until weather has loaded (condition unknown), keep the theme's own palette so
+    // the SkyFoundry shell shows its Proof Teal accent at rest instead of the legacy
+    // default-condition blue. Once a real condition arrives, the accent tracks it.
+    if (!condition) return base;
     const conditionTheme = getConditionTheme(condition);
     const keepShell = base.dynamicBg === false;
     return {
