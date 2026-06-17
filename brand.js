@@ -6,7 +6,7 @@
 // Never rename the app to "The Proof Foundry" — it's the house, not the product.
 export const BRAND = {
   appName: 'SkyFoundry',
-  parentLine: 'A Proof Foundry product',
+  parentLine: 'by The Proof Foundry',
   lockup: 'SkyFoundry by The Proof Foundry',
   tagline: 'Weather that plans your day.',
   studioTagline: 'Proof-first software forged for builders.',

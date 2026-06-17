@@ -1,6 +1,6 @@
 # SkyFoundry
 
-**A Proof Foundry product**
+**by The Proof Foundry**
 _Weather that plans your day._
 
 SkyFoundry is a practical Android weather app: current conditions, hourly and 5-day
@@ -63,7 +63,7 @@ palette live in one place: [`brand.js`](brand.js).
 
 ```
 SkyFoundry
-A Proof Foundry product
+by The Proof Foundry
 Weather that plans your day.
 ```
 

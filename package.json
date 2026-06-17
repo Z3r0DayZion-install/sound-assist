@@ -1,7 +1,7 @@
 {
   "name": "skyfoundry",
   "version": "1.0.0",
-  "description": "SkyFoundry — Weather that plans your day. A Proof Foundry product.",
+  "description": "SkyFoundry by The Proof Foundry — Weather that plans your day.",
   "author": "The Proof Foundry",
   "license": "UNLICENSED",
   "main": "./index.js",

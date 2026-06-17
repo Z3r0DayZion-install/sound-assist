@@ -40,7 +40,7 @@ export default class ErrorBoundary extends React.Component {
         <TouchableOpacity style={styles.button} onPress={this.handleRetry}>
           <Text style={styles.buttonText}>Try again</Text>
         </TouchableOpacity>
-        <Text style={styles.brandFooter}>A Proof Foundry product</Text>
+        <Text style={styles.brandFooter}>by The Proof Foundry</Text>
       </View>
     );
   }

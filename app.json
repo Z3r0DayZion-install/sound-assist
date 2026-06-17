@@ -38,7 +38,7 @@
               "minHeight": "120dp",
               "targetCellWidth": 4,
               "targetCellHeight": 2,
-              "description": "Time, date, and current weather — Xperia-style. A Proof Foundry product.",
+              "description": "Time, date, and current weather — Xperia-style. SkyClock by The Proof Foundry.",
               "updatePeriodMillis": 1800000
             }
           ]
