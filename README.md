@@ -1,0 +1,155 @@
+# SkyFoundry
+
+**A Proof Foundry product**
+_Weather that plans your day._
+
+SkyFoundry is a practical Android weather app: current conditions, hourly and 5-day
+forecast, and a set of planning tools that tell you what the day actually means —
+when to go outside, what to wear, and when the rain shows up. Built to the
+Proof Foundry standard: no fake scores, no invented "AI" magic, just real forecast
+data turned into plain, useful guidance.
+
+Current weather, hourly forecast, and 5-day forecast for your location or a searched
+city — plus a few things a stock weather app doesn't have:
+
+- **Hourly forecast** strip for the next 24 hours
+- **Today at a glance** — a plain-language summary sentence (high/low, rain chance,
+  wind) instead of just raw numbers
+- **Outfit suggestion** based on current temp, conditions, and wind
+- **Best time to be outside today** — a planner that scores the next 24h of forecast
+  data (temp comfort, rain chance, wind) and tells you the best outdoor window
+- **Throughout-the-day timeline** — morning/afternoon/evening/night breakdown with a
+  short suggestion for each (rain coming, windy, comfortable, etc.)
+- **Air Quality Index** — PM2.5, PM10, O₃, and NO₂ with a Good→Very Poor rating
+- **Sunrise & sunset** times on the current-conditions card
+- **°C/°F toggle** — switches instantly, remembers your choice, and updates the
+  widget/notification too (no extra network call — weather is always fetched in
+  metric internally and converted for display)
+- **Offline fallback** — if a refresh fails (no signal, GPS denied, API hiccup), the
+  app shows the last successfully loaded weather with a "couldn't refresh" banner
+  instead of a bare error screen
+- **Real Android home-screen widget (SkyClock)** — Xperia-style clock + date +
+  current conditions, tap to open the app
+- **Persistent lock-screen notification** — current temp shown as a sticky
+  notification (closest real equivalent to an always-on-display readout; true AOD
+  hooks are OEM-only and not something a regular app can plug into)
+- **Animated, weather-aware UI** — falling rain/snow, drifting clouds, or a pulsing
+  sun glow behind the content depending on current conditions, plus a fade-in on load
+- **Custom UI themes** — tap a swatch to re-skin the whole app, remembered across
+  launches:
+  - **SkyFoundry** (default) — the Proof Foundry shell: Foundry Black surface, Iron
+    Gray panels, Receipt White text, Proof Teal/Stamp Gold highlights. The shell
+    stays fixed so the app always reads as a Proof Foundry product, while the accent
+    still shifts with the current weather.
+  - **Classic** — the original glassy look; background _and_ accent shift with the weather
+  - **80s Weather** — hot pink/cyan synthwave palette, neon borders, all-caps
+    letter-spaced labels, and a retro sun graphic behind the temperature
+  - **Terminal** — green-on-black monospace CRT look with a blinking cursor next
+    to the location name
+  - **Newspaper** — cream/sepia vintage print look with a double-rule masthead
+    under the location name
+  - The four nostalgic skins keep a fixed palette regardless of weather (that's part
+    of the bit). SkyFoundry keeps its Foundry Black shell but lets the accent react;
+    Classic reacts in full. The full-screen ambient rain/snow/cloud/sun-glow
+    animation runs on SkyFoundry and Classic — the other skins use their own
+    decoration (retro sun, blinking cursor, masthead rule) instead. The floating
+    weather icon on the current-conditions card shows on every skin.
+
+## Brand
+
+SkyFoundry is the product. **The Proof Foundry** is the parent software studio —
+proof-first software forged for builders. The identity strings and the parent
+palette live in one place: [`brand.js`](brand.js).
+
+```
+SkyFoundry
+A Proof Foundry product
+Weather that plans your day.
+```
+
+| Token | Hex | Use |
+| --- | --- | --- |
+| Foundry Black | `#0B0F14` | App background, splash, premium surfaces |
+| Iron Gray | `#1C232B` | Panels, cards, chrome |
+| Proof Teal | `#00D1B2` | Primary actions, verified/highlight states |
+| Receipt White | `#F4F7F8` | Text, document surfaces |
+| Stamp Gold | `#D6A84F` | Sparing: premium seals, highlights |
+| Warning Red | `#E5484D` | Destructive / failed states only |
+
+SkyFoundry's weather-driven colors sit on top of this shell as product accents.
+
+## Setup
+
+1. Get a free API key: https://home.openweathermap.org/users/sign_up (copy it from https://home.openweathermap.org/api_keys)
+2. Paste it into `config.js`, replacing `YOUR_API_KEY_HERE`
+3. `npm install`
+
+## Run
+
+```bash
+npm start
+```
+
+Press `a` to build and run locally on a connected device/emulator (needs Android
+Studio), or scan the QR code with the Expo Go app.
+
+**Note on the home-screen widget:** Expo Go can't run it — it's a real native widget,
+not an in-app panel. To see it, do the local APK build below, install that APK, then
+long-press your home screen → Widgets → "SkyClock". The app pushes a fresh widget
+render every time it loads weather; in the background, Android only allows it to
+auto-refresh every ~30 minutes (an OS-enforced minimum, not something this app controls).
+
+**Note on the persistent notification:** on first launch the app asks for notification
+permission (required on Android 13+). Once granted, it keeps a single sticky
+notification updated with the current temp — tap it to open the app, and it can't be
+swiped away (only replaced by the next update). Like the widget, this needs the local
+APK build, not Expo Go.
+
+## Build an APK (local, no cloud account)
+
+```bash
+npx expo prebuild --platform android
+cd android
+./gradlew assembleRelease
+```
+
+APK output: `android/app/build/outputs/apk/release/app-release.apk`
+
+This prebuild step is required for the widget (and only the widget) to work — it
+generates the native Android project that `react-native-android-widget` plugs into.
+
+## Release & proof
+
+Built to the Proof Foundry standard — releases ship with evidence, not claims.
+
+- **Version:** 1.0.0 (`app.json` → `expo.version`, `package.json` → `version`)
+- **App identity:** name `SkyFoundry`, slug `skyfoundry`, Android package
+  `com.prooffoundry.skyfoundry`
+- **Local build:** reproducible from source with the prebuild + `gradlew
+  assembleRelease` steps above — no cloud account required. The APK path is printed
+  above; that file is the artifact.
+- **Receipt:** record the APK's checksum after each build so the artifact is
+  verifiable, e.g. `sha256sum android/app/build/outputs/apk/release/app-release.apk`
+
+### Changelog
+
+- **1.0.0** — Rebrand from Skycast to **SkyFoundry**, a Proof Foundry product:
+  Proof Foundry shell theme (now the default), SkyClock widget, brand constants in
+  `brand.js`, app/package metadata, and About panel in Settings.
+
+### Known limits (no fake claims)
+
+- **Forecast accuracy is OpenWeatherMap's**, not ours — SkyFoundry presents and plans
+  around their data; it does not model weather itself.
+- **The home-screen widget and persistent notification require the local APK build.**
+  They do not run in Expo Go.
+- **Widget background refresh is throttled by Android to ~30 min** — the app cannot
+  override the OS minimum.
+- **No true always-on-display.** The sticky notification is the closest a regular app
+  can get; real AOD hooks are OEM-only.
+- **An OpenWeatherMap API key is required** and brand-new keys can take a couple of
+  hours to activate.
+
+---
+
+_Forged by The Proof Foundry — Build it. Prove it. Ship it._
