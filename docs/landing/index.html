@@ -1,0 +1,422 @@
+`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sound Assist: Quiet Now — Fix confusing phone volume fast.</title>
+  <meta name="description" content="Sound Assist gives you one safe button to quiet loud videos, music, websites, and games — while keeping calls and alarms on.">
+  <style>
+    :root {
+      --black: #0B0F14;
+      --gray: #1C232B;
+      --teal: #00D1B2;
+      --white: #F4F7F8;
+      --cyan: #45C8FF;
+      --orange: #FF9F43;
+      --red: #E5484D;
+      --gold: #FFE27A;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 80px 0 64px;
+    }
+    .hero .logo {
+      width: 96px; height: 96px; margin: 0 auto 32px;
+    }
+    .hero h1 {
+      font-size: 2.5rem; font-weight: 800; color: var(--white);
+      letter-spacing: -0.5px; margin-bottom: 8px;
+    }
+    .hero h1 span { color: var(--teal); }
+    .hero .tagline {
+      font-size: 1.35rem; font-weight: 600; color: var(--white);
+      opacity: 0.85; margin-bottom: 8px;
+    }
+    .hero .sub {
+      font-size: 1.1rem; color: var(--white); opacity: 0.55;
+      margin-bottom: 36px;
+    }
+    .hero .actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 14px 32px; border-radius: 16px;
+      font-size: 1.05rem; font-weight: 700; text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn-primary { background: var(--teal); color: var(--black); }
+    .btn-secondary { background: var(--gray); color: var(--white); }
+
+    /* Sections */
+    .section { padding: 64px 0; }
+    .section h2 {
+      font-size: 1.75rem; font-weight: 700; margin-bottom: 24px;
+      color: var(--white);
+    }
+    .section h3 {
+      font-size: 1.2rem; font-weight: 700; color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    /* Feature Grid */
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 600px) { .features { grid-template-columns: 1fr; } }
+    .feature-card {
+      background: var(--gray); border-radius: 20px; padding: 24px;
+    }
+    .feature-card .emoji { font-size: 1.5rem; margin-bottom: 8px; }
+    .feature-card h4 {
+      font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 6px;
+    }
+    .feature-card p {
+      font-size: 0.95rem; color: var(--white); opacity: 0.65;
+    }
+
+    /* How it works */
+    .steps { list-style: none; counter-reset: step; }
+    .steps li {
+      counter-increment: step; padding: 20px 0 20px 56px; position: relative;
+      border-bottom: 1px solid rgba(244,247,248,0.08);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute; left: 0; top: 20px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--teal); color: var(--black);
+      font-weight: 800; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Proof table */
+    .proof-table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      background: var(--gray); border-radius: 16px; overflow: hidden;
+    }
+    .proof-table th, .proof-table td {
+      text-align: left; padding: 14px 20px; font-size: 0.9rem;
+    }
+    .proof-table th {
+      background: rgba(0,209,178,0.1); color: var(--teal);
+      font-weight: 700; width: 180px;
+    }
+    .proof-table td { color: var(--white); opacity: 0.8; }
+    .proof-table td code {
+      font-size: 0.8rem; word-break: break-all;
+      color: var(--cyan);
+    }
+    .proof-table tr:not(:last-child) th,
+    .proof-table tr:not(:last-child) td {
+      border-bottom: 1px solid rgba(244,247,248,0.06);
+    }
+
+    /* No-claims */
+    .no-claim {
+      background: rgba(229,72,77,0.08); border: 1px solid rgba(229,72,77,0.2);
+      border-radius: 16px; padding: 20px 24px; margin-bottom: 16px;
+    }
+    .no-claim strong { color: var(--red); }
+
+    /* Caregiver */
+    .caregiver {
+      background: var(--gray); border-radius: 20px; padding: 32px;
+      border-left: 4px solid var(--teal);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center; padding: 48px 0 32px;
+      color: var(--white); opacity: 0.35; font-size: 0.9rem;
+    }
+    .footer a { color: var(--teal); text-decoration: none; }
+
+    hr { border: none; border-top: 1px solid rgba(244,247,248,0.08); margin: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <svg class="logo" viewBox="0 0 512 512" width="96" height="96" xmlns="http://www.w3.org/2000/svg" aria-label="Sound Assist logo: speaker with shield and checkmark">
+        <circle cx="256" cy="256" r="240" fill="none" stroke="#00D1B2" stroke-width="18" opacity="0.2"/>
+        <path d="M256 80 C188 116 136 168 120 220 C104 272 108 318 120 344 C132 370 188 404 256 432 C324 404 380 370 392 344 C404 318 408 272 392 220 C376 168 324 116 256 80 Z" fill="none" stroke="#00D1B2" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M208 216 L176 216 L176 312 L208 312 Z M208 232 L240 208 L240 320 L208 296 Z" fill="#00D1B2"/>
+        <path d="M208 216 L176 216 L176 312 L208 312 Z M208 232 L240 208 L240 320 L208 296 Z" fill="none" stroke="#00D1B2" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M260 236 C280 236 288 250 288 260 C288 270 280 284 260 284" fill="none" stroke="#00D1B2" stroke-width="14" stroke-linecap="round"/>
+        <path d="M272 218 C302 218 314 236 314 260 C314 284 302 302 272 302" fill="none" stroke="#00D1B2" stroke-width="14" stroke-linecap="round"/>
+        <path d="M336 288 L368 320 L400 268" fill="none" stroke="#00D1B2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1>Sound Assist: <span>Quiet Now</span></h1>
+      <p class="tagline">Quiet loud videos. Keep calls and alarms safe.</p>
+      <p class="sub">Fix confusing phone volume fast.</p>
+      <div class="actions">
+        <a href="#download" class="btn btn-primary">Download APK</a>
+        <a href="#proof" class="btn btn-secondary">View Proof</a>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Main promise -->
+  <section class="section">
+    <div class="container">
+      <h2>The volume button shouldn't be confusing.</h2>
+      <p style="font-size:1.15rem;opacity:0.7;max-width:600px;">
+        Sound Assist gives you one safe button to quiet loud videos, music,
+        websites, and games — while keeping calls and alarms on.
+      </p>
+      <p style="font-size:1rem;opacity:0.5;max-width:600px;margin-top:12px;">
+        No sliders. No jargon. No guessing which Android volume stream you're
+        changing. Just one button when things get loud, and a clear receipt
+        showing exactly what happened.
+      </p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <h2>What it does</h2>
+      <div class="features">
+        <div class="feature-card">
+          <div class="emoji">&#128263;</div>
+          <h4>Quiet Now</h4>
+          <p>One-tap panic button. Drops videos and music to a safe low level.
+          Ring, alerts, alarm, and calls stay on. Before/after receipt with Undo.</p>
+        </div>
+        <div class="feature-card">
+          <div class="emoji">&#128222;</div>
+          <h4>Hear Calls</h4>
+          <p>Prioritizes calls. Ring loud. Alerts high. Media low. For when you're
+          waiting for an important call.</p>
+        </div>
+        <div class="feature-card">
+          <div class="emoji">&#127769;</div>
+          <h4>Bedtime</h4>
+          <p>Quiets media, ring, and alerts. Alarm stays loud enough to wake you.
+          Calls still come through.</p>
+        </div>
+        <div class="feature-card">
+          <div class="emoji">&#128197;</div>
+          <h4>Appointment</h4>
+          <p>Ringer and alerts high so you don't miss notifications.
+          Media low for waiting rooms.</p>
+        </div>
+        <div class="feature-card">
+          <div class="emoji">&#128241;</div>
+          <h4>Home Screen Widget</h4>
+          <p>Adjust music and ring volume without opening the app.
+          One-tap buttons for Quiet Now, Hear Calls, and Bedtime.</p>
+        </div>
+        <div class="feature-card">
+          <div class="emoji">&#128276;</div>
+          <h4>Notification Controls</h4>
+          <p>Keep Quiet Now and Hear Calls buttons in your notification shade.
+          Always available. Never in the way.</p>
+        </div>
+        <div class="feature-card">
+          <div class="emoji">&#128266;</div>
+          <h4>Volume Button Menu</h4>
+          <p>While the app is open, volume keys show a quick menu with your current
+          level and one-tap presets. Clean, clear labels.</p>
+        </div>
+        <div class="feature-card">
+          <div class="emoji">&#9989;</div>
+          <h4>Receipts + Undo</h4>
+          <p>Every change shows before and after for all five channels.
+          Something doesn't look right? Tap Undo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- How it works -->
+  <section class="section">
+    <div class="container">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>
+          <strong style="font-size:1.1rem;">Open Sound Assist.</strong><br>
+          <span style="opacity:0.55;">The home screen shows your current Videos & Music level with a big number and a slider.</span>
+        </li>
+        <li>
+          <strong style="font-size:1.1rem;">Tap Quiet Now.</strong><br>
+          <span style="opacity:0.55;">One red button drops loud videos to a safe level. Ring, alerts, alarm, and calls are not touched.</span>
+        </li>
+        <li>
+          <strong style="font-size:1.1rem;">See what happened.</strong><br>
+          <span style="opacity:0.55;">A receipt shows every channel: what changed, what stayed the same. "Calls and alarms still work."</span>
+        </li>
+        <li>
+          <strong style="font-size:1.1rem;">Change your mind.</strong><br>
+          <span style="opacity:0.55;">Tap Undo and everything goes back to exactly how it was.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Built for -->
+  <section class="section">
+    <div class="container">
+      <div class="caregiver">
+        <h2 style="margin-bottom:12px;">Built for people who deserve clarity</h2>
+        <p style="opacity:0.7;font-size:1.05rem;margin-bottom:16px;">
+          Sound Assist was designed for anyone who has ever stared at an
+          Android phone wondering why it's suddenly loud — or suddenly silent.
+        </p>
+        <p style="opacity:0.55;font-size:0.95rem;">
+          Especially for seniors who want one button that quiets things without
+          breaking anything else. For caregivers setting up a phone for a parent
+          or grandparent. For anyone who wants volume controls that use plain
+          words, not technical stream names.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- What we don't claim -->
+  <section class="section">
+    <div class="container">
+      <h2>What we don't claim</h2>
+      <div class="no-claim">
+        <strong>No global volume-button overlay.</strong>
+        The volume menu only works while Sound Assist is open. We don't use
+        SYSTEM_ALERT_WINDOW or claim to intercept volume globally.
+      </div>
+      <div class="no-claim">
+        <strong>No Accessibility Service.</strong>
+        We don't use Accessibility for volume interception. No fake promises.
+      </div>
+      <div class="no-claim">
+        <strong>No paywall.</strong>
+        Every feature listed here is free and fully usable. No trial countdown,
+        no locked presets, no "pro" upsell in the app.
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Pricing -->
+  <section class="section">
+    <div class="container">
+      <h2>Free and fully usable</h2>
+      <p style="opacity:0.7;max-width:560px;">
+        Sound Assist is free. Every feature is available now — Quiet Now, Hear
+        Calls, Bedtime, Appointment, the widget, notification controls, the volume
+        menu sheet, receipts, undo. All of it.
+      </p>
+      <p style="opacity:0.45;font-size:0.9rem;margin-top:16px;">
+        Pro features (left-edge volume drawer, schedules, caregiver remote setup)
+        are planned for the future. They will be clearly marked and optional.
+        Nothing you use today will be locked behind a paywall later.
+      </p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Proof -->
+  <section class="section" id="proof">
+    <div class="container">
+      <h2>Proof</h2>
+      <p style="opacity:0.55;margin-bottom:24px;">
+        This is a real, signed, testable Android app. Not a mockup.
+      </p>
+
+      <h3>Build</h3>
+      <table class="proof-table" style="margin-bottom:24px;">
+        <tr><th>App</th><td>Sound Assist: Quiet Now</td></tr>
+        <tr><th>Package</th><td><code>com.prooffoundry.soundassist</code></td></tr>
+        <tr><th>Version</th><td>1.0.0 (versionCode 1)</td></tr>
+        <tr><th>Publisher</th><td>Proof Foundry</td></tr>
+        <tr><th>Android</th><td>8.0 (Oreo) or newer</td></tr>
+        <tr><th>Build tools</th><td>35.0.0</td></tr>
+      </table>
+
+      <h3>Signing</h3>
+      <table class="proof-table" style="margin-bottom:24px;">
+        <tr><th>Scheme</th><td>APK Signature Scheme v2</td></tr>
+        <tr><th>Key</th><td>RSA 2048, SHA256withRSA</td></tr>
+        <tr><th>Cert DN</th><td><code>CN=Sound Assist, OU=Proof Foundry, O=Proof Foundry</code></td></tr>
+        <tr><th>Cert SHA-256</th><td><code>622ade21235b442023de5df356c7bc4b1841ae067db6c3206d8d7f32ddd61211</code></td></tr>
+      </table>
+
+      <h3>APK</h3>
+      <table class="proof-table" style="margin-bottom:24px;">
+        <tr><th>APK SHA-256</th><td><code>979C8FB25A4C93C09F5BF10FDE806E625F8CC2EC7D526BCD4AE3DAE95A3662F5</code></td></tr>
+        <tr><th>Size</th><td>8,076,861 bytes (~7.7 MB)</td></tr>
+        <tr><th>Tested on</th><td>Samsung Galaxy S23 (SM-S911W), Android 14</td></tr>
+      </table>
+
+      <h3>Verified on-device</h3>
+      <table class="proof-table">
+        <tr><td colspan="2" style="padding:14px 20px;opacity:0.7;">
+          MainActivity launches &#10003; &nbsp;
+          Quiet Now drops media to 8% &#10003; &nbsp;
+          Receipt shows all 5 channels &#10003;<br>
+          Undo restores exact previous level &#10003; &nbsp;
+          Active-mode chip detection &#10003; &nbsp;
+          2x2 mode grid &#10003;<br>
+          Volume menu sheet with plain-English labels &#10003; &nbsp;
+          Widget with Music and Ring controls &#10003;<br>
+          Persistent notification with Quiet Now / Hear Calls / Open &#10003; &nbsp;
+          Quick Settings tile &#10003;
+        </td></tr>
+      </table>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Download -->
+  <section class="section" id="download">
+    <div class="container">
+      <h2>Download</h2>
+      <p style="opacity:0.7;max-width:560px;">
+        The signed release APK is at:
+      </p>
+      <p style="margin:12px 0;font-family:monospace;font-size:0.95rem;opacity:0.7;">
+        app/build/outputs/apk/release/app-release.apk
+      </p>
+      <p style="font-size:0.85rem;opacity:0.45;margin-bottom:24px;">
+        Requires Android 8.0 or newer.
+      </p>
+      <a href="../INSTALL-SIDELOAD.md" class="btn btn-primary">
+        Install Instructions &#8594;
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>by Proof Foundry</p>
+    </div>
+  </footer>
+
+</body>
+</html>
+`

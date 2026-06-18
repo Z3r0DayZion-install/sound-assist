@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!--
+    Sound Assist Logo
+    Concept: Speaker cone + shield/checkmark
+    The speaker = sound. The shield = safety, trust, calls and alarms stay on.
+
+    Primary variant: Proof Teal on transparent
+    Brand color: #00D1B2 (Proof Teal)
+  -->
+
+  <defs>
+    <style>
+      .logo-fill { fill: #00D1B2; }
+      .logo-stroke { fill: none; stroke: #00D1B2; stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; }
+      .shield-bg { fill: #00D1B2; opacity: 0.15; }
+    </style>
+  </defs>
+
+  <!-- Shield shape (soft, rounded) -->
+  <path class="shield-bg"
+        d="M256 60 C180 100, 120 160, 100 220 C80 280, 85 330, 100 360
+           C115 390, 180 430, 256 460
+           C332 430, 397 390, 412 360
+           C427 330, 432 280, 412 220
+           C392 160, 332 100, 256 60 Z" />
+
+  <!-- Shield outline -->
+  <path class="logo-stroke"
+        d="M256 60 C180 100, 120 160, 100 220 C80 280, 85 330, 100 360
+           C115 390, 180 430, 256 460
+           C332 430, 397 390, 412 360
+           C427 330, 432 280, 412 220
+           C392 160, 332 100, 256 60 Z" />
+
+  <!-- Speaker cone body (left side) -->
+  <path class="logo-fill"
+        d="M200 200 L160 200 L160 312 L200 312 Z
+           M200 220 L240 190 L240 322 L200 292 Z" />
+
+  <!-- Speaker cone outline -->
+  <path class="logo-stroke"
+        d="M200 200 L160 200 L160 312 L200 312 Z
+           M200 220 L240 190 L240 322 L200 292 Z" />
+
+  <!-- Sound wave arc 1 -->
+  <path class="logo-stroke"
+        d="M260 230 C280 230, 290 245, 290 256 C290 267, 280 282, 260 282" />
+
+  <!-- Sound wave arc 2 -->
+  <path class="logo-stroke"
+        d="M270 210 C300 210, 315 230, 315 256 C315 282, 300 302, 270 302" />
+
+  <!-- Checkmark (inside shield, lower right) -->
+  <path class="logo-stroke"
+        d="M340 290 L370 320 L410 260"
+        stroke-width="22" />
+</svg>
