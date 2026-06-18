@@ -2,6 +2,7 @@ package com.prooffoundry.soundassist.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -103,6 +104,7 @@ private fun androidx.compose.foundation.layout.RowScope.MenuPresetButton(
     Button(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
+        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = accent,
             contentColor = if (accent == IronGray) ReceiptWhite else FoundryBlack
@@ -111,6 +113,12 @@ private fun androidx.compose.foundation.layout.RowScope.MenuPresetButton(
             .weight(1f)
             .height(60.dp)
     ) {
-        Text(label, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        Text(
+            text = label,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            softWrap = false
+        )
     }
 }
