@@ -67,4 +67,8 @@ object NotificationHelper {
             // POST_NOTIFICATIONS not granted yet; caller handles the request.
         }
     }
+
+    fun cancel(context: Context) {
+        NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
+    }
 }

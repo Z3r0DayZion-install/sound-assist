@@ -28,9 +28,13 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +52,9 @@ import com.prooffoundry.soundassist.audio.Preset
 import com.prooffoundry.soundassist.audio.SoundChannel
 import com.prooffoundry.soundassist.audio.TestSound
 import com.prooffoundry.soundassist.audio.VolumeController
+import com.prooffoundry.soundassist.control.NotificationHelper
+import com.prooffoundry.soundassist.data.SettingsStore
+import kotlinx.coroutines.delay
 
 private fun channelColor(channel: SoundChannel): Color = when (channel) {
     SoundChannel.MEDIA -> SkyCyan
@@ -58,10 +65,18 @@ private fun channelColor(channel: SoundChannel): Color = when (channel) {
 }
 
 @Composable
-fun SoundAssistScreen(controller: VolumeController, activity: Activity?) {
+fun SoundAssistScreen(
+    controller: VolumeController,
+    activity: Activity?,
+    settings: SettingsStore,
+    showVolumeMenu: MutableState<Boolean>,
+    volumeTick: Int
+) {
     val context = LocalContext.current
     var refresh by remember { mutableIntStateOf(0) }
     var blockedMessage by remember { mutableStateOf<String?>(null) }
+    var persistentControls by remember { mutableStateOf(settings.persistentControls) }
+    var showMenuOnVolume by remember { mutableStateOf(settings.showMenuOnVolume) }
 
     val states: List<ChannelState> = remember(refresh) { controller.snapshot() }
 
@@ -176,6 +191,42 @@ fun SoundAssistScreen(controller: VolumeController, activity: Activity?) {
             }
 
             Spacer(Modifier.height(12.dp))
+            Text(
+                text = "Quick modes",
+                color = ReceiptWhite,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+            Spacer(Modifier.height(12.dp))
+            Card(
+                colors = CardDefaults.cardColors(containerColor = IronGray),
+                shape = RoundedCornerShape(20.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                    ToggleRow(
+                        title = "Show persistent controls",
+                        subtitle = "Keep a notification with Loud and Bedtime buttons.",
+                        checked = persistentControls,
+                        onCheckedChange = { on ->
+                            persistentControls = on
+                            settings.persistentControls = on
+                            if (on) NotificationHelper.show(context) else NotificationHelper.cancel(context)
+                        }
+                    )
+                    ToggleRow(
+                        title = "Show menu when volume buttons are pressed",
+                        subtitle = "While Sound Assist is open, the quick menu pops up on volume press.",
+                        checked = showMenuOnVolume,
+                        onCheckedChange = { on ->
+                            showMenuOnVolume = on
+                            settings.showMenuOnVolume = on
+                        }
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(20.dp))
             Button(
                 onClick = {
                     SoundChannel.entries.forEachIndexed { index, channel ->
@@ -212,6 +263,48 @@ fun SoundAssistScreen(controller: VolumeController, activity: Activity?) {
             )
             Spacer(Modifier.height(16.dp))
         }
+
+        if (showVolumeMenu.value) {
+            VolumeMenuSheet(
+                controller = controller,
+                refresh = refresh + volumeTick,
+                onPreset = { preset -> runAction { controller.applyPreset(preset) } },
+                onDismiss = { showVolumeMenu.value = false }
+            )
+            LaunchedEffect(volumeTick) {
+                delay(3000)
+                showVolumeMenu.value = false
+            }
+        }
+    }
+}
+
+@Composable
+private fun ToggleRow(
+    title: String,
+    subtitle: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(text = title, color = ReceiptWhite, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            Text(text = subtitle, color = ReceiptWhite.copy(alpha = 0.55f), fontSize = 13.sp)
+        }
+        Spacer(Modifier.width(12.dp))
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = FoundryBlack,
+                checkedTrackColor = ProofTeal,
+                uncheckedThumbColor = ReceiptWhite,
+                uncheckedTrackColor = IronGray
+            )
+        )
     }
 }
 
