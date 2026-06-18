@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { THEME_MAP } from './uiThemes';
 
-const KEY = 'weatherapp.uiTheme';
+const KEY = 'skyfoundry.uiTheme';
 
 // Persists the user's chosen UI skin (Classic, 80s Weather, Terminal, Newspaper)
 // across app launches, same pattern as unitStorage.js.

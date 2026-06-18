@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const KEY = 'weatherapp.widgetSnapshot';
+const KEY = 'skyfoundry.widgetSnapshot';
 
 // Last-known weather, persisted so the home-screen widget has something to show
 // even when Android wakes it up in the background (no React state available then).

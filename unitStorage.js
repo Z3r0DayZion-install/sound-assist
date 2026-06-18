@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const KEY = 'weatherapp.unit';
+const KEY = 'skyfoundry.unit';
 
 // Persists the user's °C/°F display preference across app launches.
 export async function saveUnit(unit) {
