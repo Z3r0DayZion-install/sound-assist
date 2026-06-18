@@ -93,7 +93,9 @@ private fun WidgetContent(musicPercent: Int, ringPercent: Int) {
         Spacer(GlanceModifier.height(6.dp))
 
         Row(modifier = GlanceModifier.fillMaxWidth()) {
-            PillButton("Loud", ProofTeal, FoundryBlack, callbackAction(VolumeActions.LOUD), GlanceModifier.defaultWeight())
+            PillButton("Quiet Now", SkyCyan, FoundryBlack, callbackAction(VolumeActions.QUIET_NOW), GlanceModifier.defaultWeight())
+            Spacer(GlanceModifier.width(6.dp))
+            PillButton("Hear Calls", ProofTeal, FoundryBlack, callbackAction(VolumeActions.HEAR_CALLS), GlanceModifier.defaultWeight())
             Spacer(GlanceModifier.width(6.dp))
             PillButton("Bedtime", SunOrange, FoundryBlack, callbackAction(VolumeActions.BEDTIME), GlanceModifier.defaultWeight())
         }

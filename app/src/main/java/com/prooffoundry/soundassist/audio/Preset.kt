@@ -5,54 +5,44 @@ enum class Preset(
     val emoji: String,
     val targets: Map<SoundChannel, Int>
 ) {
-    NORMAL(
-        "Normal", "\uD83D\uDD06",
+    NORMAL_DAY(
+        "Normal Day", "\uD83D\uDD06",
         mapOf(
-            SoundChannel.MEDIA to 60,
-            SoundChannel.RING to 70,
-            SoundChannel.ALERTS to 70,
+            SoundChannel.MEDIA to 40,
+            SoundChannel.RING to 75,
+            SoundChannel.ALERTS to 55,
             SoundChannel.ALARM to 80,
             SoundChannel.CALL to 70
         )
     ),
-    LOUD(
-        "Loud", "\uD83D\uDCE2",
+    HEAR_CALLS(
+        "Hear Calls", "\uD83D\uDCDE",
         mapOf(
-            SoundChannel.MEDIA to 100,
-            SoundChannel.RING to 100,
-            SoundChannel.ALERTS to 100,
-            SoundChannel.ALARM to 100,
+            SoundChannel.MEDIA to 30,
+            SoundChannel.RING to 95,
+            SoundChannel.ALERTS to 75,
+            SoundChannel.ALARM to 80,
             SoundChannel.CALL to 90
         )
     ),
     BEDTIME(
         "Bedtime", "\uD83C\uDF19",
         mapOf(
-            SoundChannel.MEDIA to 15,
-            SoundChannel.RING to 0,
-            SoundChannel.ALERTS to 0,
-            SoundChannel.ALARM to 80,
+            SoundChannel.MEDIA to 10,
+            SoundChannel.RING to 20,
+            SoundChannel.ALERTS to 10,
+            SoundChannel.ALARM to 90,
             SoundChannel.CALL to 50
         )
     ),
-    APPOINTMENTS(
-        "Appointments", "\uD83D\uDCC5",
+    APPOINTMENT(
+        "Appointment", "\uD83D\uDCC5",
         mapOf(
-            SoundChannel.MEDIA to 0,
-            SoundChannel.RING to 0,
-            SoundChannel.ALERTS to 0,
-            SoundChannel.ALARM to 70,
+            SoundChannel.MEDIA to 25,
+            SoundChannel.RING to 90,
+            SoundChannel.ALERTS to 80,
+            SoundChannel.ALARM to 80,
             SoundChannel.CALL to 60
-        )
-    ),
-    SILENT_EXCEPT_ALARM(
-        "Silent except alarm", "\uD83D\uDD15",
-        mapOf(
-            SoundChannel.MEDIA to 0,
-            SoundChannel.RING to 0,
-            SoundChannel.ALERTS to 0,
-            SoundChannel.ALARM to 80,
-            SoundChannel.CALL to 50
         )
     )
 }

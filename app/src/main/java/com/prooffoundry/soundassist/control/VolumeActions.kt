@@ -11,7 +11,8 @@ object VolumeActions {
     const val MUSIC_DOWN = "MUSIC_DOWN"
     const val RING_UP = "RING_UP"
     const val RING_DOWN = "RING_DOWN"
-    const val LOUD = "LOUD"
+    const val QUIET_NOW = "QUIET_NOW"
+    const val HEAR_CALLS = "HEAR_CALLS"
     const val BEDTIME = "BEDTIME"
 
     fun apply(context: Context, action: String) {
@@ -21,7 +22,8 @@ object VolumeActions {
             MUSIC_DOWN -> controller.step(SoundChannel.MEDIA, up = false)
             RING_UP -> controller.step(SoundChannel.RING, up = true)
             RING_DOWN -> controller.step(SoundChannel.RING, up = false)
-            LOUD -> controller.applyPreset(Preset.LOUD)
+            QUIET_NOW -> controller.setPercent(SoundChannel.MEDIA, 8)
+            HEAR_CALLS -> controller.applyPreset(Preset.HEAR_CALLS)
             BEDTIME -> controller.applyPreset(Preset.BEDTIME)
         }
     }

@@ -25,7 +25,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.prooffoundry.soundassist.audio.Preset
 import com.prooffoundry.soundassist.audio.SoundChannel
 import com.prooffoundry.soundassist.audio.VolumeController
 
@@ -34,7 +33,9 @@ import com.prooffoundry.soundassist.audio.VolumeController
 fun VolumeMenuSheet(
     controller: VolumeController,
     refresh: Int,
-    onPreset: (Preset) -> Unit,
+    onQuietNow: () -> Unit,
+    onHearCalls: () -> Unit,
+    onBedtime: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState()
@@ -67,9 +68,14 @@ fun VolumeMenuSheet(
             }
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "Media",
-                color = ReceiptWhite.copy(alpha = 0.6f),
+                text = "Videos & Music",
+                color = ReceiptWhite.copy(alpha = 0.7f),
                 fontSize = 14.sp
+            )
+            Text(
+                text = "YouTube, websites, games, music",
+                color = ReceiptWhite.copy(alpha = 0.45f),
+                fontSize = 12.sp
             )
             Spacer(Modifier.height(6.dp))
             LinearProgressIndicator(
@@ -81,14 +87,20 @@ fun VolumeMenuSheet(
                     .height(12.dp)
                     .clip(RoundedCornerShape(6.dp))
             )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "Volume button menu while Sound Assist is open",
+                color = ReceiptWhite.copy(alpha = 0.4f),
+                fontSize = 11.sp
+            )
             Spacer(Modifier.height(16.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                MenuPresetButton("Loud", ProofTeal) { onPreset(Preset.LOUD) }
-                MenuPresetButton("Normal", IronGray) { onPreset(Preset.NORMAL) }
-                MenuPresetButton("Bedtime", SunOrange) { onPreset(Preset.BEDTIME) }
+                MenuPresetButton("Quiet Now", WarningRed) { onQuietNow() }
+                MenuPresetButton("Hear Calls", ProofTeal) { onHearCalls() }
+                MenuPresetButton("Bedtime", SunOrange) { onBedtime() }
             }
             Spacer(Modifier.height(12.dp))
         }
