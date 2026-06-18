@@ -23,7 +23,13 @@ function BlinkingCursor({ color }) {
   return <Animated.Text style={{ color, opacity: blink, fontWeight: '700' }}> _</Animated.Text>;
 }
 
-export default function CurrentWeather({ data, locationLabel, theme, unit = 'metric' }) {
+export default function CurrentWeather({
+  data,
+  locationLabel,
+  theme,
+  unit = 'metric',
+  timezoneOffsetSeconds = 0,
+}) {
   const float = useRef(new Animated.Value(0)).current;
   const t = theme || {};
 
@@ -113,13 +119,13 @@ export default function CurrentWeather({ data, locationLabel, theme, unit = 'met
           <View style={styles.statBox}>
             <Text style={[styles.statLabel, labelTextStyle, { color: t.textSecondary }]}>🌅 Sunrise</Text>
             <Text style={[styles.statValue, { color: t.textPrimary, fontFamily: t.fontFamily }]}>
-              {formatTime(sys.sunrise)}
+              {formatTime(sys.sunrise, timezoneOffsetSeconds)}
             </Text>
           </View>
           <View style={styles.statBox}>
             <Text style={[styles.statLabel, labelTextStyle, { color: t.textSecondary }]}>🌇 Sunset</Text>
             <Text style={[styles.statValue, { color: t.textPrimary, fontFamily: t.fontFamily }]}>
-              {formatTime(sys.sunset)}
+              {formatTime(sys.sunset, timezoneOffsetSeconds)}
             </Text>
           </View>
         </View>

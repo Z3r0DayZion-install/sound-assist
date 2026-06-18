@@ -11,6 +11,8 @@ export default function ThemePicker({ activeId, onChange, theme }) {
   const t = theme || {};
   const borderColor = t.cardBorder || 'rgba(255,255,255,0.15)';
   const labelColor = t.textSecondary || '#94a3b8';
+  const mutedColor = t.textMuted || '#64748b';
+  const cardBg = t.cardBgStrong || t.cardBg || 'rgba(255,255,255,0.04)';
 
   return (
     <View style={styles.grid}>
@@ -21,13 +23,16 @@ export default function ThemePicker({ activeId, onChange, theme }) {
             key={item.id}
             style={[
               styles.card,
-              { borderColor, backgroundColor: t.cardBg },
+              { borderColor, backgroundColor: cardBg },
               active && { borderColor: item.swatch, borderWidth: 2 },
             ]}
             onPress={() => onChange(item.id)}
           >
-            <View style={[styles.swatch, { backgroundColor: item.swatch }]}>
-              {active ? <Text style={styles.check}>✓</Text> : null}
+            <View style={styles.swatchRow}>
+              {(item.swatches || [item.swatch]).map((color) => (
+                <View key={`${item.id}-${color}`} style={[styles.swatch, { backgroundColor: color }]} />
+              ))}
+              {active ? <Text style={styles.check}>Selected</Text> : null}
             </View>
             <Text
               style={[
@@ -36,6 +41,9 @@ export default function ThemePicker({ activeId, onChange, theme }) {
               ]}
             >
               {item.name}
+            </Text>
+            <Text style={[styles.description, { color: active ? labelColor : mutedColor }]}>
+              {item.description}
             </Text>
           </TouchableOpacity>
         );
@@ -50,18 +58,24 @@ const styles = StyleSheet.create({
     width: '48%',
     borderWidth: 1,
     borderRadius: 14,
-    paddingVertical: 14,
-    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 12,
     marginBottom: 10,
+    minHeight: 116,
+  },
+  swatchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 8,
+    minHeight: 18,
   },
   swatch: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 8,
+    width: 16,
+    height: 16,
+    borderRadius: 8,
+    marginRight: 6,
   },
-  check: { color: '#fff', fontWeight: '800', fontSize: 14 },
-  label: { fontSize: 12 },
+  check: { color: '#fff', fontWeight: '700', fontSize: 10, marginLeft: 'auto' },
+  label: { fontSize: 13, marginBottom: 4 },
+  description: { fontSize: 11, lineHeight: 15 },
 });

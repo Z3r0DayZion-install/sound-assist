@@ -44,6 +44,15 @@ export async function requestNotificationPermission() {
   }
 }
 
+export async function hasNotificationPermission() {
+  try {
+    const { status } = await Notifications.getPermissionsAsync();
+    return status === 'granted';
+  } catch (e) {
+    return false;
+  }
+}
+
 // Pushes (or updates in place, via the shared identifier) a sticky notification with
 // the current temp. Re-using the same identifier means each call replaces the existing
 // notification instead of stacking new ones.

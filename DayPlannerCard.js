@@ -19,7 +19,7 @@ export default function DayPlannerCard({ hourlySlots, theme }) {
     >
       <Text style={[styles.title, labelStyle, { color: t.textSecondary }]}>Best time to be outside today</Text>
       <Text style={[styles.time, { color: t.accent || '#fff', fontFamily: t.fontFamily }]}>
-        {best.isNow ? 'Right now' : `Around ${formatHour(best.slot.time)}`}
+        {best.isNow ? 'Right now' : `Around ${formatHour(best.slot.timestamp, best.slot.timezoneOffsetSeconds)}`}
       </Text>
       <Text style={[styles.reason, { color: t.textSecondary, fontFamily: t.fontFamily }]}>{best.reason}</Text>
     </View>

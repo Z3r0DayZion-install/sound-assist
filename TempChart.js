@@ -9,7 +9,7 @@ const TRACK_HEIGHT = 110;
 // Visual "prediction" trend: a vertical bar per day spanning its low->high range,
 // scaled against the min/max across all forecast days. Bar geometry stays in raw
 // Celsius (proportions are unit-independent); only the printed labels convert.
-export default function TempChart({ days, theme, unit = 'metric' }) {
+export default function TempChart({ days, theme, unit = 'metric', timezoneOffsetSeconds = 0 }) {
   if (!days || !days.length) return null;
   const t = theme || {};
   const labelStyle = getLabelStyle(theme);
@@ -45,7 +45,7 @@ export default function TempChart({ days, theme, unit = 'metric' }) {
                 {displayTemp(day.minTemp, unit)}°
               </Text>
               <Text style={[styles.dayLabel, labelStyle, { color: t.textSecondary }]}>
-                {formatDay(day.date).split(',')[0]}
+                {formatDay(day.timestamp, timezoneOffsetSeconds).split(',')[0]}
               </Text>
             </View>
           );

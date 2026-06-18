@@ -5,7 +5,7 @@ import { formatDay } from './weatherHelpers';
 import { displayTemp } from './unitConversion';
 import { getLabelStyle } from './themeStyles';
 
-export default function ForecastList({ days, theme, unit = 'metric' }) {
+export default function ForecastList({ days, theme, unit = 'metric', timezoneOffsetSeconds = 0 }) {
   if (!days || !days.length) return null;
   const t = theme || {};
   const labelStyle = getLabelStyle(theme);
@@ -23,7 +23,9 @@ export default function ForecastList({ days, theme, unit = 'metric' }) {
             { backgroundColor: t.cardBg, borderRadius: t.borderRadius, borderWidth: t.borderWidth, borderColor: t.cardBorder },
           ]}
         >
-          <Text style={[styles.day, labelStyle, { color: t.textPrimary }]}>{formatDay(day.date)}</Text>
+          <Text style={[styles.day, labelStyle, { color: t.textPrimary }]}>
+            {formatDay(day.timestamp, timezoneOffsetSeconds)}
+          </Text>
           <WeatherIcon condition={day.weather.main} size={26} />
           <Text style={[styles.condition, labelStyle, { color: t.textSecondary }]}>
             {day.weather.description}

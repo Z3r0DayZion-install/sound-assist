@@ -2,16 +2,18 @@
 // fetched (current conditions + today's grouped forecast + the hourly strip) — no
 // extra API calls. AccuWeather shows raw numbers; this turns them into one sentence.
 
+import { displayTemp } from './unitConversion';
+
 function capitalize(s) {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 }
 
-export function getDaySummary(current, todayForecast, hourlySlots) {
+export function getDaySummary(current, todayForecast, hourlySlots, unit = 'metric') {
   if (!current || !todayForecast) return null;
 
   const condition = current.weather[0];
-  const high = Math.round(todayForecast.maxTemp);
-  const low = Math.round(todayForecast.minTemp);
+  const high = displayTemp(todayForecast.maxTemp, unit);
+  const low = displayTemp(todayForecast.minTemp, unit);
   const slots = hourlySlots || [];
 
   const maxPop = Math.max(0, ...slots.map((h) => h.pop || 0));

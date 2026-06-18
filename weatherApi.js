@@ -11,15 +11,21 @@ async function handleResponse(response) {
   return response.json();
 }
 
-// Turns a city name into { lat, lon, name, country, state }
-export async function geocodeCity(city) {
-  const url = `${GEO_URL}/direct?q=${encodeURIComponent(city)}&limit=1&appid=${OPENWEATHER_API_KEY}`;
+// Returns up to `limit` possible matches for a city search, so the UI can let the
+// user choose the right Springfield/Victoria instead of silently guessing.
+export async function searchCities(city, limit = 5) {
+  const url = `${GEO_URL}/direct?q=${encodeURIComponent(city)}&limit=${limit}&appid=${OPENWEATHER_API_KEY}`;
   const results = await handleResponse(await fetch(url));
   if (!results.length) {
     throw new Error(`No location found for "${city}"`);
   }
-  const { lat, lon, name, country, state } = results[0];
-  return { lat, lon, name, country, state };
+  return results.map(({ lat, lon, name, country, state }) => ({ lat, lon, name, country, state }));
+}
+
+// Kept for single-result callers; search-first flows should prefer `searchCities`.
+export async function geocodeCity(city) {
+  const [first] = await searchCities(city, 1);
+  return first;
 }
 
 // Always fetched in metric — display-unit conversion happens client-side

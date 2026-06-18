@@ -28,6 +28,8 @@ city — plus a few things a stock weather app doesn't have:
 - **Offline fallback** — if a refresh fails (no signal, GPS denied, API hiccup), the
   app shows the last successfully loaded weather with a "couldn't refresh" banner
   instead of a bare error screen
+- **Recent cities** — searched places are remembered so you can jump back to them
+  without typing again
 - **Real Android home-screen widget (SkyClock)** — Xperia-style clock + date +
   current conditions, tap to open the app
 - **Persistent lock-screen notification** — current temp shown as a sticky
@@ -99,8 +101,14 @@ app, AI-brain logos. Source mark: [`assets/skyfoundry-mark.svg`](assets/skyfound
 ## Setup
 
 1. Get a free API key: https://home.openweathermap.org/users/sign_up (copy it from https://home.openweathermap.org/api_keys)
-2. Paste it into `config.js`, replacing `YOUR_API_KEY_HERE`
+2. Put it in `.env` at the project root:
+
+   `EXPO_PUBLIC_OPENWEATHER_API_KEY=your_key_here`
 3. `npm install`
+
+Expo loads `EXPO_PUBLIC_*` values into the client bundle at build time, so keep this
+key out of git and treat it like a distributable app credential rather than a true
+server-side secret.
 
 ## Run
 
@@ -117,11 +125,15 @@ long-press your home screen → Widgets → "SkyClock". The app pushes a fresh w
 render every time it loads weather; in the background, Android only allows it to
 auto-refresh every ~30 minutes (an OS-enforced minimum, not something this app controls).
 
-**Note on the persistent notification:** on first launch the app asks for notification
-permission (required on Android 13+). Once granted, it keeps a single sticky
-notification updated with the current temp — tap it to open the app, and it can't be
-swiped away (only replaced by the next update). Like the widget, this needs the local
-APK build, not Expo Go.
+**Note on permissions:** SkyFoundry only auto-loads current location if the device has
+already granted location permission. Otherwise it starts calmly and lets you choose
+between current location, city search, or recent cities. The sticky weather bar asks
+for notification permission only when you choose to enable it.
+
+**Note on the persistent notification:** once permission is granted, SkyFoundry keeps a
+single sticky notification updated with the current temp — tap it to open the app, and
+it can't be swiped away (only replaced by the next update). Like the widget, this needs
+the local APK build, not Expo Go.
 
 ## Build an APK (local, no cloud account)
 

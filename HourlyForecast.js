@@ -17,9 +17,9 @@ export default function HourlyForecast({ hours, theme, unit = 'metric' }) {
       </Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
         {hours.map((hour, i) => (
-          <View key={hour.time} style={styles.slot}>
+          <View key={hour.timestamp} style={styles.slot}>
             <Text style={[styles.time, labelStyle, { color: t.textSecondary }]}>
-              {i === 0 ? 'Now' : formatHour(hour.time)}
+              {i === 0 ? 'Now' : formatHour(hour.timestamp, hour.timezoneOffsetSeconds)}
             </Text>
             <WeatherIcon condition={hour.weather.main} size={26} />
             <Text style={[styles.temp, { color: t.accent || '#fff', fontFamily: t.fontFamily }]}>

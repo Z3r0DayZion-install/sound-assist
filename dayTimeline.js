@@ -9,7 +9,8 @@ const SEGMENTS = [
 ];
 
 function hourOf(slot) {
-  return new Date(slot.time.replace(' ', 'T')).getHours();
+  if (typeof slot?.timestamp !== 'number') return 0;
+  return new Date((slot.timestamp + (slot.timezoneOffsetSeconds || 0)) * 1000).getUTCHours();
 }
 
 function dominantCondition(slots) {

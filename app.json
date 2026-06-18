@@ -38,7 +38,7 @@
               "minHeight": "120dp",
               "targetCellWidth": 4,
               "targetCellHeight": 2,
-              "description": "Time, date, and current weather — Xperia-style. SkyClock by The Proof Foundry.",
+              "description": "A dynamic SkyFoundry planning widget with time, weather, and a next-best-outside cue.",
               "updatePeriodMillis": 1800000
             }
           ]

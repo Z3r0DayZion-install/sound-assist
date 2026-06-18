@@ -1,8 +1,29 @@
-// Groups the 3-hour-step OpenWeatherMap forecast list into up to 5 daily summaries
-export function groupForecastByDay(forecastList) {
+function getShiftedDate(unixSeconds, timezoneOffsetSeconds = 0) {
+  if (typeof unixSeconds !== 'number') return null;
+  return new Date((unixSeconds + timezoneOffsetSeconds) * 1000);
+}
+
+function getDateKey(unixSeconds, timezoneOffsetSeconds = 0) {
+  const date = getShiftedDate(unixSeconds, timezoneOffsetSeconds);
+  if (!date) return 'unknown';
+  const year = date.getUTCFullYear();
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(date.getUTCDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function getLocalHour(unixSeconds, timezoneOffsetSeconds = 0) {
+  return getShiftedDate(unixSeconds, timezoneOffsetSeconds)?.getUTCHours() ?? 0;
+}
+
+// Groups the 3-hour-step OpenWeatherMap forecast list into up to 5 daily summaries,
+// using the forecast city's local timezone rather than the phone's timezone.
+export function groupForecastByDay(forecastList, timezoneOffsetSeconds = 0) {
+  if (!forecastList?.length) return [];
+
   const days = {};
   forecastList.forEach((entry) => {
-    const date = entry.dt_txt.split(' ')[0];
+    const date = getDateKey(entry.dt, timezoneOffsetSeconds);
     if (!days[date]) {
       days[date] = { temps: [], entries: [] };
     }
@@ -14,10 +35,16 @@ export function groupForecastByDay(forecastList) {
     .slice(0, 5)
     .map((date) => {
       const { temps, entries } = days[date];
-      const midday =
-        entries.find((e) => e.dt_txt.includes('12:00:00')) || entries[Math.floor(entries.length / 2)];
+      const midday = entries.reduce((closest, entry) => {
+        if (!closest) return entry;
+        const closestDistance = Math.abs(getLocalHour(closest.dt, timezoneOffsetSeconds) - 12);
+        const entryDistance = Math.abs(getLocalHour(entry.dt, timezoneOffsetSeconds) - 12);
+        return entryDistance < closestDistance ? entry : closest;
+      }, null);
+
       return {
         date,
+        timestamp: entries[0].dt,
         minTemp: Math.min(...temps),
         maxTemp: Math.max(...temps),
         weather: midday.weather[0],
@@ -25,9 +52,15 @@ export function groupForecastByDay(forecastList) {
     });
 }
 
-export function formatDay(dateString) {
-  const date = new Date(dateString);
-  return date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+export function formatDay(unixSeconds, timezoneOffsetSeconds = 0) {
+  const date = getShiftedDate(unixSeconds, timezoneOffsetSeconds);
+  if (!date) return '--';
+  return date.toLocaleDateString(undefined, {
+    timeZone: 'UTC',
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  });
 }
 
 export function roundTemp(temp) {
@@ -35,9 +68,10 @@ export function roundTemp(temp) {
 }
 
 // Pulls the next `count` raw 3-hour forecast entries (default 8 = 24h) for an hourly strip
-export function getHourlySlots(forecastList, count = 8) {
+export function getHourlySlots(forecastList, count = 8, timezoneOffsetSeconds = 0) {
   return forecastList.slice(0, count).map((entry) => ({
-    time: entry.dt_txt,
+    timestamp: entry.dt,
+    timezoneOffsetSeconds,
     temp: entry.main.temp,
     weather: entry.weather[0],
     pop: entry.pop ?? 0,
@@ -45,15 +79,22 @@ export function getHourlySlots(forecastList, count = 8) {
   }));
 }
 
-export function formatHour(dateString) {
-  const date = new Date(dateString.replace(' ', 'T'));
-  return date.toLocaleTimeString(undefined, { hour: 'numeric' });
+export function formatHour(unixSeconds, timezoneOffsetSeconds = 0) {
+  const date = getShiftedDate(unixSeconds, timezoneOffsetSeconds);
+  if (!date) return '--';
+  return date.toLocaleTimeString(undefined, {
+    timeZone: 'UTC',
+    hour: 'numeric',
+  });
 }
 
-// Formats a Unix-seconds timestamp (e.g. sunrise/sunset) as a local clock time.
-export function formatTime(unixSeconds) {
+// Formats a Unix-seconds timestamp (e.g. sunrise/sunset) in the weather city's local time.
+export function formatTime(unixSeconds, timezoneOffsetSeconds = 0) {
   if (!unixSeconds) return '--';
-  return new Date(unixSeconds * 1000).toLocaleTimeString(undefined, {
+  const date = getShiftedDate(unixSeconds, timezoneOffsetSeconds);
+  if (!date) return '--';
+  return date.toLocaleTimeString(undefined, {
+    timeZone: 'UTC',
     hour: 'numeric',
     minute: '2-digit',
   });
