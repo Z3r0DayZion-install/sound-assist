@@ -41,6 +41,32 @@ class VolumeController(context: Context) {
         return allOk
     }
 
+    fun quietNow(): SoundActionReceipt {
+        val before = snapshot()
+        val mediaBefore = before.firstOrNull { it.channel == SoundChannel.MEDIA }?.percent ?: 0
+        val ok = setPercent(SoundChannel.MEDIA, 8)
+        val after = snapshot()
+
+        val changes = SoundChannel.entries.map { channel ->
+            val was = before.firstOrNull { it.channel == channel }?.percent
+            val now = after.firstOrNull { it.channel == channel }?.percent
+            SoundChange(
+                label = channel.label,
+                beforePercent = was,
+                afterPercent = now,
+                changed = channel == SoundChannel.MEDIA
+            )
+        }
+
+        return SoundActionReceipt(
+            action = "Quiet Now",
+            timestampMillis = System.currentTimeMillis(),
+            changes = changes,
+            message = "Calls and alarms still work.",
+            mediaBeforePercent = mediaBefore
+        )
+    }
+
     private fun setIndex(channel: SoundChannel, index: Int): Boolean {
         return try {
             audioManager.setStreamVolume(channel.streamType, index, 0)

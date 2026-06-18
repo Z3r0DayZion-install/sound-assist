@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.prooffoundry.soundassist.audio.ChannelState
 import com.prooffoundry.soundassist.audio.Preset
+import com.prooffoundry.soundassist.audio.SoundActionReceipt
 import com.prooffoundry.soundassist.audio.SoundChannel
 import com.prooffoundry.soundassist.audio.TestSound
 import com.prooffoundry.soundassist.audio.VolumeController
@@ -68,7 +69,7 @@ import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-private val canonicalModes = listOf(Preset.NORMAL, Preset.LOUD, Preset.BEDTIME, Preset.APPOINTMENTS)
+private val canonicalModes = listOf(Preset.NORMAL_DAY, Preset.HEAR_CALLS, Preset.BEDTIME, Preset.APPOINTMENT)
 
 private fun channelColor(channel: SoundChannel): Color = when (channel) {
     SoundChannel.MEDIA -> SkyCyan
@@ -104,6 +105,8 @@ fun SoundAssistScreen(
     val mediaPercent = states.firstOrNull { it.channel == SoundChannel.MEDIA }?.percent ?: 0
     val activeMode = remember(refresh) { matchingMode(states) }
     var mediaSlider by remember(refresh) { mutableFloatStateOf(mediaPercent.toFloat()) }
+
+    var receipt by remember { mutableStateOf<SoundActionReceipt?>(null) }
 
     DisposableEffect(Unit) {
         val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
@@ -147,7 +150,7 @@ fun SoundAssistScreen(
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "Volume controls anyone can understand.",
+                        text = "Fix confusing phone volume fast.",
                         color = ReceiptWhite.copy(alpha = 0.7f),
                         fontSize = 15.sp
                     )
@@ -178,6 +181,98 @@ fun SoundAssistScreen(
                         }
                     )
                     Spacer(Modifier.height(4.dp))
+                }
+            }
+
+            // ---- Quiet Now ----
+            Spacer(Modifier.height(16.dp))
+            Button(
+                onClick = {
+                    receipt = controller.quietNow()
+                    refresh++
+                },
+                shape = RoundedCornerShape(20.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = WarningRed,
+                    contentColor = ReceiptWhite
+                ),
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = "\uD83D\uDD07  Quiet Now",
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "Turns down loud videos. Calls and alarms stay on.",
+                        fontSize = 14.sp,
+                        color = ReceiptWhite.copy(alpha = 0.8f)
+                    )
+                }
+            }
+
+            // ---- Receipt card ----
+            receipt?.let { rcp ->
+                Spacer(Modifier.height(14.dp))
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = IronGray),
+                    shape = RoundedCornerShape(20.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(Modifier.padding(20.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "\u2705  Quiet Now applied",
+                                color = ReceiptWhite,
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        rcp.changes.forEach { change ->
+                            val pctText = if (change.changed) {
+                                "${change.beforePercent}% \u2192 ${change.afterPercent}%"
+                            } else {
+                                "unchanged"
+                            }
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    text = change.label,
+                                    color = ReceiptWhite.copy(alpha = 0.8f),
+                                    fontSize = 15.sp
+                                )
+                                Text(
+                                    text = pctText,
+                                    color = if (change.changed) WarningRed else ReceiptWhite.copy(alpha = 0.5f),
+                                    fontSize = 15.sp,
+                                    fontWeight = if (change.changed) FontWeight.Bold else FontWeight.Normal
+                                )
+                            }
+                        }
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = rcp.message,
+                            color = ReceiptWhite.copy(alpha = 0.6f),
+                            fontSize = 13.sp
+                        )
+                        Spacer(Modifier.height(14.dp))
+                        OutlinedButton(
+                            onClick = {
+                                runAction { controller.setPercent(SoundChannel.MEDIA, rcp.mediaBeforePercent) }
+                                receipt = null
+                            },
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Undo  \u2190  back to ${rcp.mediaBeforePercent}%", color = ReceiptWhite, fontSize = 16.sp)
+                        }
+                    }
                 }
             }
 
@@ -253,7 +348,7 @@ fun SoundAssistScreen(
                 }
             }
 
-            // ---- Quick modes (kept lower) ----
+            // ---- Quick modes (toggles) ----
             Spacer(Modifier.height(22.dp))
             Text(
                 text = "Quick modes",
@@ -270,7 +365,7 @@ fun SoundAssistScreen(
                 Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
                     ToggleRow(
                         title = "Show persistent controls",
-                        subtitle = "Keep a notification with Loud and Bedtime buttons.",
+                        subtitle = "Keep a notification with Quiet Now and Hear Calls buttons.",
                         checked = persistentControls,
                         onCheckedChange = { on ->
                             persistentControls = on
@@ -332,7 +427,12 @@ fun SoundAssistScreen(
             VolumeMenuSheet(
                 controller = controller,
                 refresh = refresh + volumeTick,
-                onPreset = { preset -> runAction { controller.applyPreset(preset) } },
+                onQuietNow = {
+                    receipt = controller.quietNow()
+                    refresh++
+                },
+                onHearCalls = { runAction { controller.applyPreset(Preset.HEAR_CALLS) } },
+                onBedtime = { runAction { controller.applyPreset(Preset.BEDTIME) } },
                 onDismiss = { showVolumeMenu.value = false }
             )
             LaunchedEffect(volumeTick) {
